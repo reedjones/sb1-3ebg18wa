@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Georgia', 'Garamond', serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .page-transition {
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-enter {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  .fade-exit {
+    animation: fadeOut 0.8s ease-in forwards;
+  }
+
+  .slide-enter {
+    animation: slideIn 1s ease-out forwards;
+  }
+
+  .slide-exit {
+    animation: slideOut 0.8s ease-in forwards;
+  }
+
+  .dissolve-enter {
+    animation: dissolveIn 1.2s ease-out forwards;
+  }
+
+  .dissolve-exit {
+    animation: dissolveOut 1s ease-in forwards;
+  }
+
+  .morph-enter {
+    animation: morphIn 1.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  .morph-exit {
+    animation: morphOut 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+  }
+
+  .poem-line {
+    opacity: 0;
+    animation: lineAppear 1s ease-out forwards;
+    margin: 0.8rem 0;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  .centered-line {
+    text-align: center;
+  }
+
+  .rhythmic-even {
+    text-align: right;
+    padding-right: 15%;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .rhythmic-odd {
+    text-align: left;
+    padding-left: 15%;
+    font-weight: 200;
+    letter-spacing: 0.08em;
+  }
+
+  .scattered-line-0 {
+    text-align: left;
+    padding-left: 25%;
+    font-size: 1.5rem;
+    animation: drift 4s ease-in-out infinite;
+  }
+
+  .scattered-line-1 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-left: 10%;
+    animation: drift 5s ease-in-out infinite 0.5s;
+  }
+
+  .scattered-line-2 {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin: 2rem 0;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .scattered-line-3 {
+    text-align: right;
+    padding-right: 20%;
+    font-size: 1.6rem;
+    font-weight: 200;
+    animation: drift 4.5s ease-in-out infinite 1s;
+  }
+
+  .floating-line-0 {
+    text-align: left;
+    padding-left: 20%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .floating-line-1 {
+    text-align: right;
+    padding-right: 15%;
+    animation: float 7s ease-in-out infinite 1s;
+  }
+
+  .floating-line-2 {
+    text-align: left;
+    padding-left: 25%;
+    animation: float 5.5s ease-in-out infinite 2s;
+  }
+
+  .floating-line-3 {
+    text-align: center;
+    animation: float 6.5s ease-in-out infinite 3s;
+  }
+
+  .elongation-line {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 300;
+  }
+
+  .elongated-word {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    animation: stretch 2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  .polyrhythmic-line {
+    text-align: center;
+    opacity: 0;
+    animation: polyrhythmicAppear 1.5s ease-out forwards;
+  }
+
+  .enunciation-line {
+    text-align: center;
+    opacity: 0;
+    animation: enunciationAppear 2s ease-out forwards;
+  }
+
+  .incantation-line {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: incantationAppear 1.2s ease-out forwards;
+  }
+
+  .incantation-final {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-top: 2rem;
+    animation: incantationFinal 1.5s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes dissolveIn {
+  0% {
+    opacity: 0;
+    filter: blur(20px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes dissolveOut {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(20px);
+  }
+}
+
+@keyframes morphIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-5deg);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes morphOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(5deg);
+    filter: blur(10px);
+  }
+}
+
+@keyframes lineAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  33% {
+    transform: translateX(-10px) translateY(-5px);
+  }
+  66% {
+    transform: translateX(10px) translateY(5px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes stretch {
+  0%,
+  100% {
+    letter-spacing: 0.3em;
+  }
+  50% {
+    letter-spacing: 0.5em;
+  }
+}
+
+@keyframes polyrhythmicAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes enunciationAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    letter-spacing: 0;
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.2em;
+  }
+}
+
+@keyframes incantationAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes incantationFinal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    letter-spacing: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.1em;
+  }
+}
